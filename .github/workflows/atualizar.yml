@@ -1,0 +1,49 @@
+name: Atualizar tabelas
+
+on:
+  schedule:
+    - cron: "17 9 1 * *" # dia 1 de cada mês, 06:17 de Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Baixar, validar e gerar
+        id: gerar
+        run: python scripts/atualizar.py
+
+      - name: Commit e tag
+        if: steps.gerar.outputs.mensagem != ''
+        env:
+          MENSAGEM: ${{ steps.gerar.outputs.mensagem }}
+          DATA: ${{ steps.gerar.outputs.data }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add CHANGELOG.md cnae municipios
+          git commit -m "$MENSAGEM"
+          # Uma tag nunca é movida: segunda mudança no mesmo dia vira DATA.2, DATA.3...
+          TAG="$DATA"
+          N=2
+          while git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; do
+            TAG="$DATA.$N"
+            N=$((N+1))
+          done
+          git tag "$TAG"
+          git push --atomic origin HEAD "refs/tags/$TAG"
