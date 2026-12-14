@@ -1,0 +1,11 @@
+{
+ "fonte": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios",
+ "baixado_em": "2026-12-14",
+ "quantidade": 5571,
+ "sha256": {
+  "municipios.json": "295ad3bc8b88252e134803dfbad2e25b5f2345382658d717c8885eefc317bfda",
+  "municipios.csv": "260a74b6586f756fd50a27e044772412b39b881933c255e0b810d7f2970c3409",
+  "por-uf.json": "9175179325d684ae545dcb01300acc2037ee491759ea834d8b1ee8d19653df2b",
+  "original/2026-12-14_municipios.json": "cf005d0277172793bc3c3409a926aeae307dff6a3468d75c7edf8ffb7b49cf7a"
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "fonte": "https://servicodados.ibge.gov.br/api/v2/cnae/subclasses",
+ "baixado_em": "2026-12-14",
+ "quantidade": 1332,
+ "sha256": {
+  "subclasses.json": "9c9565a431a9ef8099219089cc659e561d9942d3826fbe1669d03dfefcddf3e1",
+  "subclasses.csv": "0ddc7d505345202735dab92dde00fef06cbef4a12d76b3fd36eec01d2debf4ad",
+  "original/2026-12-14_subclasses.json": "787e14982265b0ffedf5f0180cbec8a2ea64d117fca459b76608ebc99dd668a7"
+ }
+}
